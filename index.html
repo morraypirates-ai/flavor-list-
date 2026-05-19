@@ -88,6 +88,68 @@
   .btn-primary:hover { opacity:.87; }
   .login-error { color:#f87171; font-size:12px; margin:-4px 0 10px; display:none; }
 
+  /* BACKOFFICE */
+  .backoffice { display:none; position:fixed; inset:0; z-index:190; background:#08080f; flex-direction:column; overflow:hidden; }
+  .backoffice.open { display:flex; }
+  .bo-header { background:#0f0f18; border-bottom:1px solid var(--border); padding:0 20px; display:flex; align-items:center; gap:14px; height:56px; flex-shrink:0; }
+  .bo-logo { font-family:'Bebas Neue',sans-serif; font-size:20px; letter-spacing:3px; background:linear-gradient(135deg,var(--accent),var(--accent2)); -webkit-background-clip:text; -webkit-text-fill-color:transparent; background-clip:text; }
+  .bo-badge { background:rgba(212,168,75,.12); border:1px solid rgba(212,168,75,.28); color:var(--accent); font-size:9px; letter-spacing:2px; text-transform:uppercase; padding:3px 9px; border-radius:6px; }
+  .bo-tabs { display:flex; gap:3px; margin-left:12px; }
+  .bo-tab { background:transparent; border:none; color:var(--muted); font-family:'DM Sans',sans-serif; font-size:13px; font-weight:600; padding:6px 13px; border-radius:8px; cursor:pointer; transition:all .2s; }
+  .bo-tab:hover { color:var(--text); background:rgba(255,255,255,.05); }
+  .bo-tab.active { background:rgba(212,168,75,.1); color:var(--accent); }
+  .bo-exit { margin-left:auto; background:transparent; border:1px solid rgba(255,255,255,.1); border-radius:8px; padding:6px 13px; color:var(--muted); font-size:12px; font-family:'DM Sans',sans-serif; cursor:pointer; transition:all .2s; }
+  .bo-exit:hover { color:var(--text); border-color:rgba(255,255,255,.22); }
+  .bo-body { flex:1; overflow:hidden; display:flex; }
+
+  /* PANEL EDITOR */
+  .bo-panel { flex:1; overflow-y:auto; padding:22px; display:none; }
+  .bo-panel.active { display:block; }
+  .save-bar { display:flex; gap:12px; align-items:center; margin-bottom:18px; }
+  .save-bar h3 { font-family:'Bebas Neue',sans-serif; font-size:19px; letter-spacing:2px; flex:1; }
+  .save-ok { color:#4ade80; font-size:13px; display:none; }
+  .btn-save { background:linear-gradient(135deg,var(--accent),var(--accent2)); border:none; border-radius:8px; padding:8px 20px; color:#000; font-family:'Bebas Neue',sans-serif; font-size:15px; letter-spacing:2px; cursor:pointer; transition:opacity .2s; }
+  .btn-save:hover { opacity:.87; }
+  .bo-table-wrap { overflow-x:auto; border-radius:11px; border:1px solid var(--border); }
+  table { width:100%; border-collapse:collapse; font-size:12.5px; }
+  th { background:#0d0d16; color:var(--muted); font-size:9px; letter-spacing:2px; text-transform:uppercase; padding:9px 12px; text-align:left; border-bottom:1px solid var(--border); white-space:nowrap; }
+  td { padding:8px 12px; border-bottom:1px solid rgba(255,255,255,.035); vertical-align:middle; }
+  tr:last-child td { border-bottom:none; }
+  tr:hover td { background:rgba(255,255,255,.018); }
+  td input, td textarea { background:transparent; border:none; color:var(--text); font-family:'DM Sans',sans-serif; font-size:12.5px; width:100%; outline:none; padding:2px 4px; border-radius:4px; }
+  td input:focus, td textarea:focus { background:rgba(255,255,255,.06); }
+  td textarea { resize:none; height:42px; line-height:1.4; }
+  .del-btn { background:none; border:none; color:#ef4444; cursor:pointer; font-size:15px; padding:2px 5px; border-radius:4px; opacity:.45; transition:opacity .2s; }
+  .del-btn:hover { opacity:1; background:rgba(239,68,68,.1); }
+  .add-row-btn { background:rgba(212,168,75,.07); border:1px dashed rgba(212,168,75,.28); border-radius:10px; color:var(--accent); font-family:'DM Sans',sans-serif; font-size:13px; font-weight:600; padding:8px 16px; cursor:pointer; transition:all .2s; }
+  .add-row-btn:hover { background:rgba(212,168,75,.14); }
+
+  /* PANEL AI */
+  .ai-panel { flex:1; display:none; flex-direction:column; overflow:hidden; }
+  .ai-panel.active { display:flex; }
+  .ai-messages { flex:1; overflow-y:auto; padding:22px; display:flex; flex-direction:column; gap:14px; }
+  .ai-msg { display:flex; gap:11px; align-items:flex-start; }
+  .ai-msg.user { flex-direction:row-reverse; margin-left:auto; max-width:75%; }
+  .ai-avatar { width:30px; height:30px; border-radius:50%; display:flex; align-items:center; justify-content:center; font-size:14px; flex-shrink:0; }
+  .ai-avatar.bot { background:rgba(212,168,75,.12); border:1px solid rgba(212,168,75,.28); }
+  .ai-avatar.user { background:rgba(224,107,74,.12); border:1px solid rgba(224,107,74,.28); }
+  .ai-bubble { background:var(--card); border:1px solid var(--border); border-radius:13px; padding:13px 16px; font-size:13px; line-height:1.7; color:var(--text); max-width:680px; }
+  .ai-msg.user .ai-bubble { background:rgba(224,107,74,.07); border-color:rgba(224,107,74,.18); }
+  .ai-bubble code { font-family:monospace; color:#93c5fd; background:rgba(0,0,0,.3); padding:1px 5px; border-radius:3px; font-size:12px; }
+  .ai-typing { display:flex; gap:4px; align-items:center; padding:2px 0; }
+  .ai-typing span { width:6px; height:6px; border-radius:50%; background:var(--muted); animation:blink 1.2s infinite; }
+  .ai-typing span:nth-child(2){animation-delay:.2s} .ai-typing span:nth-child(3){animation-delay:.4s}
+  @keyframes blink{0%,80%,100%{opacity:.25}40%{opacity:1}}
+  .ai-input-bar { padding:14px 22px; border-top:1px solid var(--border); display:flex; gap:10px; background:#08080f; flex-shrink:0; }
+  .ai-input { flex:1; background:var(--surface); border:1px solid var(--border); border-radius:11px; padding:11px 16px; color:var(--text); font-family:'DM Sans',sans-serif; font-size:13.5px; outline:none; resize:none; }
+  .ai-input:focus { border-color:rgba(212,168,75,.38); }
+  .ai-send { background:linear-gradient(135deg,var(--accent),var(--accent2)); border:none; border-radius:10px; width:44px; height:44px; cursor:pointer; font-size:18px; flex-shrink:0; transition:opacity .2s; }
+  .ai-send:hover { opacity:.84; }
+  .ai-send:disabled { opacity:.35; cursor:default; }
+  .ai-suggestions { display:flex; gap:8px; flex-wrap:wrap; padding:0 22px 12px; }
+  .ai-sug-btn { background:var(--surface); border:1px solid var(--border); border-radius:20px; padding:5px 12px; color:var(--muted); font-size:11px; font-family:'DM Sans',sans-serif; cursor:pointer; transition:all .2s; }
+  .ai-sug-btn:hover { color:var(--accent); border-color:rgba(212,168,75,.3); }
+
   .card-img { width:100%; height:160px; object-fit:cover; object-position:center; display:block; background:#111; }
   .card-img-wrap { position:relative; overflow:hidden; }
   .card-img-placeholder { width:100%; height:130px; background:linear-gradient(135deg,#1a1a24,#111); display:flex; align-items:center; justify-content:center; font-size:36px; }
@@ -96,7 +158,7 @@
     .header-inner{gap:8px} .logo{font-size:22px} .count-badge{display:none}
     .grid{grid-template-columns:1fr 1fr;gap:9px;padding:0 10px}
     .filters{padding:0 10px} .stats-bar{padding:0 10px}
-    .flavor-name{font-size:14px}
+    .flavor-name{font-size:14px} .bo-tabs{display:flex;flex-wrap:wrap}
   }
 </style>
 </head>
@@ -138,18 +200,83 @@
   </div>
 </div>
 
+<!-- BACKOFFICE -->
+<div class="backoffice" id="backoffice">
+  <div class="bo-header">
+    <div class="bo-logo">Flavor List</div>
+    <div class="bo-badge">Admin</div>
+    <div class="bo-tabs">
+      <button class="bo-tab active" onclick="switchTab('editor',this)">📋 Catalogue</button>
+      <button class="bo-tab" onclick="switchTab('ai',this)">🤖 Assistant IA</button>
+    </div>
+    <button class="bo-exit" onclick="closeBo()">← Retour</button>
+  </div>
+  <div class="bo-body">
+
+    <!-- PANEL EDITOR -->
+    <div class="bo-panel active" id="panel-editor">
+      <div class="save-bar">
+        <h3>Éditeur de catalogue</h3>
+        <span class="save-ok" id="saveOk">✓ Sauvegardé !</span>
+        <button class="btn-save" onclick="saveCatalog()">SAUVEGARDER</button>
+      </div>
+      <div class="bo-table-wrap">
+        <table>
+          <thead><tr>
+            <th>Marque</th><th>Prix</th><th style="min-width:150px">Arôme</th>
+            <th style="min-width:230px">Descriptif</th><th style="min-width:130px">Tags (virgule)</th><th></th>
+          </tr></thead>
+          <tbody id="boTbody"></tbody>
+        </table>
+      </div>
+      <button class="add-row-btn" onclick="addRow()">+ Ajouter un arôme</button>
+    </div>
+
+    <!-- PANEL AI -->
+    <div class="ai-panel" id="panel-ai">
+      <div class="ai-messages" id="aiMessages">
+        <div class="ai-msg">
+          <div class="ai-avatar bot">🤖</div>
+          <div class="ai-bubble">
+            Bonjour ! Je suis votre assistant IA intégré au backoffice <strong>Flavor List</strong>.<br><br>
+            Je peux vous aider à :<br>
+            • <strong>Ajouter</strong> un arôme — <em>« Ajoute Watermelon Ice pour Jibiar à 29€ »</em><br>
+            • <strong>Modifier</strong> un descriptif — <em>« Change le descriptif de Absolute Zero »</em><br>
+            • <strong>Supprimer</strong> une référence<br>
+            • <strong>Analyser</strong> le catalogue — <em>« Quelle marque a le plus d'arômes glacés ? »</em><br>
+            • <strong>Suggérer</strong> des descriptifs manquants en masse<br><br>
+            Que souhaitez-vous faire ?
+          </div>
+        </div>
+      </div>
+      <div class="ai-suggestions" id="aiSuggestions">
+        <button class="ai-sug-btn" onclick="quickAsk('Quelles marques ont le plus d\'arômes ?')">📊 Stats marques</button>
+        <button class="ai-sug-btn" onclick="quickAsk('Liste les arômes sans descriptif')">⚠️ Descriptifs manquants</button>
+        <button class="ai-sug-btn" onclick="quickAsk('Suggère 3 nouveaux arômes tendance pour compléter le catalogue')">💡 Suggestions tendance</button>
+        <button class="ai-sug-btn" onclick="quickAsk('Quel est l\'arôme le plus populaire selon les noms ?')">🔥 Top arômes</button>
+      </div>
+      <div class="ai-input-bar">
+        <textarea class="ai-input" id="aiInput" placeholder="Ex: Ajoute Fraise Glacée pour Adalya avec le descriptif fraise givrée…" onkeydown="if(event.key==='Enter'&&!event.shiftKey){event.preventDefault();sendAI()}"></textarea>
+        <button class="ai-send" id="aiSendBtn" onclick="sendAI()">➤</button>
+      </div>
+    </div>
+
+  </div>
+</div>
+
 <script>
 const catalogData = [
-  { brand: "JIBIAR", price: "25€", flavor: "Absolute Zero", desc: "Menthe glaciale intense", tags: ["ice", "mint"] },
-  { brand: "JIBIAR", price: "25€", flavor: "Ice Strawberry Banana", desc: "Fraise et banane givrée", tags: ["ice", "fruit"] },
-  { brand: "JIBIAR", price: "25€", flavor: "Escobar", desc: "Mélange fruité riche", tags: ["fruit", "mix"] },
-  { brand: "Social Smoke", price: "20€", flavor: "Pastèque Citron Amande", desc: "Agrume avec notes d'amande", tags: ["citrus", "fruit"] },
-  { brand: "Social Smoke", price: "20€", flavor: "Pastèque Glacée", desc: "Pastèque fraîche et givrée", tags: ["ice", "fruit"] },
-  { brand: "Aqua Mentha", price: "22€", flavor: "Red & Blue", desc: "Fruits rouges et bleus", tags: ["fruit", "mix"] },
-  { brand: "Aqua Mentha", price: "22€", flavor: "Black & White", desc: "Menthe et fruits noirs", tags: ["mint", "fruit"] },
+  { brand: "JIBIAR", price: "25€", flavor: "Absolute Zero", desc: "Menthe glaciale intense", tags: "ice,mint" },
+  { brand: "JIBIAR", price: "25€", flavor: "Ice Strawberry Banana", desc: "Fraise et banane givrée", tags: "ice,fruit" },
+  { brand: "JIBIAR", price: "25€", flavor: "Escobar", desc: "Mélange fruité riche", tags: "fruit,mix" },
+  { brand: "Social Smoke", price: "20€", flavor: "Pastèque Citron Amande", desc: "Agrume avec notes d'amande", tags: "citrus,fruit" },
+  { brand: "Social Smoke", price: "20€", flavor: "Pastèque Glacée", desc: "Pastèque fraîche et givrée", tags: "ice,fruit" },
+  { brand: "Aqua Mentha", price: "22€", flavor: "Red & Blue", desc: "Fruits rouges et bleus", tags: "fruit,mix" },
+  { brand: "Aqua Mentha", price: "22€", flavor: "Black & White", desc: "Menthe et fruits noirs", tags: "mint,fruit" },
 ];
 
-let filteredData = catalogData;
+let filteredData = [...catalogData];
+const PASSWORD = "admin123";
 
 function renderGrid() {
   const grid = document.getElementById('grid');
@@ -160,9 +287,20 @@ function renderGrid() {
     return;
   }
 
+  let currentBrand = "";
   filteredData.forEach(item => {
+    if (item.brand !== currentBrand) {
+      currentBrand = item.brand;
+      const header = document.createElement('div');
+      header.className = 'section-header';
+      header.innerHTML = `<h2>${currentBrand}</h2><div class="section-line"></div>`;
+      grid.appendChild(header);
+    }
+
     const card = document.createElement('div');
     card.className = 'card';
+    card.style.animation = `fadeUp 0.5s ease-out forwards`;
+    const tags = item.tags.split(',').map(t => `<span class="tag tag-${t.trim()}">${t.trim()}</span>`).join('');
     card.innerHTML = `
       <div class="card-brand">
         <span class="brand-name">${item.brand}</span>
@@ -172,9 +310,7 @@ function renderGrid() {
       <div class="card-flavor">
         <div class="flavor-name">${item.flavor}</div>
         <div class="flavor-desc">${item.desc}</div>
-        <div class="flavor-tags">
-          ${item.tags.map(t => `<span class="tag tag-${t}">${t}</span>`).join('')}
-        </div>
+        <div class="flavor-tags">${tags}</div>
       </div>
     `;
     grid.appendChild(card);
@@ -194,12 +330,11 @@ document.getElementById('search').addEventListener('input', (e) => {
   const query = e.target.value.toLowerCase();
   filteredData = catalogData.filter(item => 
     item.flavor.toLowerCase().includes(query) || 
-    item.desc.toLowerCase().includes(query)
+    item.desc.toLowerCase().includes(query) ||
+    item.brand.toLowerCase().includes(query)
   );
   renderGrid();
 });
-
-renderGrid();
 
 function openLogin() {
   document.getElementById('loginOverlay').classList.add('open');
@@ -209,6 +344,113 @@ function closeLogin() {
   document.getElementById('loginOverlay').classList.remove('open');
   document.getElementById('loginErr').style.display = 'none';
 }
+
+function tryLogin() {
+  const pw = document.getElementById('pwInput').value;
+  if (pw === PASSWORD) {
+    closeLogin();
+    document.getElementById('backoffice').classList.add('open');
+    loadEditor();
+  } else {
+    document.getElementById('loginErr').style.display = 'block';
+  }
+}
+
+function closeBo() {
+  document.getElementById('backoffice').classList.remove('open');
+}
+
+function switchTab(tab, btn) {
+  document.querySelectorAll('.bo-panel, .ai-panel').forEach(p => p.classList.remove('active'));
+  document.querySelectorAll('.bo-tab').forEach(b => b.classList.remove('active'));
+  btn.classList.add('active');
+  if (tab === 'editor') {
+    document.getElementById('panel-editor').classList.add('active');
+    loadEditor();
+  } else {
+    document.getElementById('panel-ai').classList.add('active');
+  }
+}
+
+function loadEditor() {
+  const tbody = document.getElementById('boTbody');
+  tbody.innerHTML = '';
+  catalogData.forEach((item, idx) => {
+    const row = document.createElement('tr');
+    row.innerHTML = `
+      <td contenteditable="true">${item.brand}</td>
+      <td contenteditable="true">${item.price}</td>
+      <td contenteditable="true">${item.flavor}</td>
+      <td contenteditable="true">${item.desc}</td>
+      <td contenteditable="true">${item.tags}</td>
+      <td><button class="del-btn" onclick="deleteRow(${idx})">🗑</button></td>
+    `;
+    tbody.appendChild(row);
+  });
+}
+
+function addRow() {
+  const tbody = document.getElementById('boTbody');
+  const row = document.createElement('tr');
+  row.innerHTML = `
+    <td contenteditable="true">Nouvelle marque</td>
+    <td contenteditable="true">0€</td>
+    <td contenteditable="true">Nouvel arôme</td>
+    <td contenteditable="true">Description…</td>
+    <td contenteditable="true">tags</td>
+    <td><button class="del-btn" onclick="this.closest('tr').remove()">🗑</button></td>
+  `;
+  tbody.appendChild(row);
+}
+
+function deleteRow(idx) {
+  catalogData.splice(idx, 1);
+  loadEditor();
+}
+
+function saveCatalog() {
+  const rows = document.querySelectorAll('#boTbody tr');
+  catalogData.length = 0;
+  rows.forEach(row => {
+    const cells = row.querySelectorAll('td');
+    catalogData.push({
+      brand: cells[0].innerText,
+      price: cells[1].innerText,
+      flavor: cells[2].innerText,
+      desc: cells[3].innerText,
+      tags: cells[4].innerText
+    });
+  });
+  document.getElementById('saveOk').style.display = 'block';
+  setTimeout(() => { document.getElementById('saveOk').style.display = 'none'; }, 2000);
+}
+
+function quickAsk(q) {
+  document.getElementById('aiInput').value = q;
+  sendAI();
+}
+
+function sendAI() {
+  const input = document.getElementById('aiInput').value;
+  if (!input.trim()) return;
+  
+  const msg = document.createElement('div');
+  msg.className = 'ai-msg user';
+  msg.innerHTML = `<div class="ai-avatar user">👤</div><div class="ai-bubble">${input}</div>`;
+  document.getElementById('aiMessages').appendChild(msg);
+  
+  document.getElementById('aiInput').value = '';
+  
+  setTimeout(() => {
+    const reply = document.createElement('div');
+    reply.className = 'ai-msg';
+    reply.innerHTML = `<div class="ai-avatar bot">🤖</div><div class="ai-bubble">Réponse automatisée. Fonctionnalité IA à venir.</div>`;
+    document.getElementById('aiMessages').appendChild(reply);
+    document.getElementById('aiMessages').scrollTop = document.getElementById('aiMessages').scrollHeight;
+  }, 600);
+}
+
+renderGrid();
 </script>
 
 </body>

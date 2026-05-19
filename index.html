@@ -1,409 +1,104 @@
 <!DOCTYPE html>
 <html lang="fr">
 <head>
-  <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Flavor List — Catalogue Chicha</title>
-  <link href="https://fonts.googleapis.com/css2?family=Bebas+Neue&family=DM+Sans:ital,wght@0,300;0,400;0,600;1,300&display=swap" rel="stylesheet">
-  <style>
-    :root {
-      --bg: #0a0a0f;
-      --surface: #13131a;
-      --card: #1a1a24;
-      --border: rgba(255, 255, 255, 0.07);
-      --text: #e8e4de;
-      --muted: #7a7685;
-      --accent: #d4a84b;
-      --accent2: #e06b4a;
-    }
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Flavor List — Catalogue Chicha</title>
+<link href="https://fonts.googleapis.com/css2?family=Bebas+Neue&family=DM+Sans:ital,wght@0,300;0,400;0,600;1,300&display=swap" rel="stylesheet">
+<style>
+  :root { --bg:#0a0a0f; --surface:#13131a; --card:#1a1a24; --border:rgba(255,255,255,0.07); --text:#e8e4de; --muted:#7a7685; --accent:#d4a84b; --accent2:#e06b4a; }
+  * { margin:0; padding:0; box-sizing:border-box; }
+  body { background:var(--bg); color:var(--text); font-family:'DM Sans',sans-serif; min-height:100vh; overflow-x:hidden; }
+  body::before { content:''; position:fixed; inset:0; pointer-events:none; z-index:0; background:radial-gradient(ellipse 60% 50% at 20% 20%,rgba(212,168,75,.05) 0%,transparent 60%),radial-gradient(ellipse 80% 80% at 80% 20%,rgba(224,107,74,.04) 0%,transparent 80%); }
 
-    * {
-      margin: 0;
-      padding: 0;
-      box-sizing: border-box;
-    }
+  /* HEADER */
+  header { position:sticky; top:0; z-index:100; background:rgba(10,10,15,.94); backdrop-filter:blur(20px); border-bottom:1px solid var(--border); padding:0 24px; }
+  .header-inner { max-width:1200px; margin:0 auto; display:flex; align-items:center; gap:16px; height:64px; }
+  .logo { font-family:'Bebas Neue',sans-serif; font-size:28px; letter-spacing:3px; background:linear-gradient(135deg,var(--accent),var(--accent2)); -webkit-background-clip:text; -webkit-text-fill-color:transparent; background-clip:text; }
+  .search-wrap { flex:1; max-width:360px; position:relative; }
+  .search-wrap input { width:100%; background:var(--surface); border:1px solid var(--border); border-radius:10px; padding:10px 16px 10px 38px; color:var(--text); font-family:'DM Sans',sans-serif; font-size:13px; }
+  .search-wrap input:focus { border-color:rgba(212,168,75,.4); outline:none; }
+  .search-wrap input::placeholder { color:var(--muted); }
+  .search-icon { position:absolute; left:11px; top:50%; transform:translateY(-50%); color:var(--muted); font-size:15px; pointer-events:none; }
+  .count-badge { font-size:13px; color:var(--muted); white-space:nowrap; }
+  .count-badge span { color:var(--accent); font-weight:600; }
+  .admin-btn { margin-left:auto; background:transparent; border:1px solid rgba(255,255,255,.12); border-radius:8px; padding:7px 14px; color:var(--muted); font-size:12px; font-family:'DM Sans',sans-serif; cursor:pointer; transition:all .2s; }
+  .admin-btn:hover { border-color:var(--accent); color:var(--accent); }
 
-    body {
-      background: var(--bg);
-      color: var(--text);
-      font-family: 'DM Sans', sans-serif;
-      min-height: 100vh;
-      overflow-x: hidden;
-    }
+  /* FILTERS */
+  .filters { position:relative; z-index:1; max-width:1200px; margin:18px auto 0; padding:0 24px; display:flex; gap:8px; flex-wrap:wrap; align-items:center; }
+  .filter-label { font-size:10px; letter-spacing:2px; text-transform:uppercase; color:var(--muted); font-weight:700; margin-right:4px; flex-shrink:0; }
+  .brand-btn { background:var(--surface); border:1px solid var(--border); border-radius:8px; padding:7px 13px; color:var(--muted); font-family:'DM Sans',sans-serif; font-size:12px; font-weight:600; cursor:pointer; transition:all .2s; }
+  .brand-btn:hover { border-color:rgba(212,168,75,.3); color:var(--text); }
+  .brand-btn.active { background:linear-gradient(135deg,rgba(212,168,75,.15),rgba(224,107,74,.1)); border-color:var(--accent); color:var(--accent); }
+  .type-btn { background:transparent; border:1px solid var(--border); border-radius:8px; padding:6px 11px; color:var(--muted); font-size:12px; font-family:'DM Sans',sans-serif; cursor:pointer; transition:all .2s; }
+  .type-btn:hover { color:var(--text); border-color:rgba(255,255,255,.15); }
+  .type-btn.active { border-color:var(--accent2); color:var(--accent2); background:rgba(224,107,74,.08); }
+  .fruit-btn { background:transparent; border:1px solid var(--border); border-radius:20px; padding:5px 12px; color:var(--muted); font-size:12px; font-family:'DM Sans',sans-serif; cursor:pointer; transition:all .2s; }
+  .fruit-btn:hover { color:var(--text); border-color:rgba(255,255,255,.2); }
+  .fruit-btn.active { background:rgba(251,146,60,.12); border-color:#fb923c; color:#fdba74; }
 
-    /* HEADER */
-    header {
-      position: sticky;
-      top: 0;
-      z-index: 100;
-      background: rgba(10, 10, 15, 0.94);
-      backdrop-filter: blur(20px);
-      border-bottom: 1px solid var(--border);
-      padding: 0 24px;
-    }
+  /* STATS */
+  .stats-bar { position:relative; z-index:1; max-width:1200px; margin:14px auto 0; padding:0 24px; display:flex; gap:24px; }
+  .stat { display:flex; flex-direction:column; gap:2px; }
+  .stat-num { font-family:'Bebas Neue',sans-serif; font-size:26px; color:var(--accent); line-height:1; }
+  .stat-label { font-size:10px; color:var(--muted); text-transform:uppercase; letter-spacing:1px; }
 
-    .header-inner {
-      max-width: 1200px;
-      margin: 0 auto;
-      display: flex;
-      align-items: center;
-      gap: 16px;
-      height: 64px;
-    }
+  /* GRID */
+  .grid { position:relative; z-index:1; max-width:1200px; margin:22px auto 60px; padding:0 24px; display:grid; grid-template-columns:repeat(auto-fill,minmax(255px,1fr)); gap:13px; }
+  .section-header { grid-column:1/-1; display:flex; align-items:center; gap:12px; margin-top:10px; }
+  .section-header h2 { font-family:'Bebas Neue',sans-serif; font-size:20px; letter-spacing:3px; color:var(--muted); }
+  .section-line { flex:1; height:1px; background:var(--border); }
 
-    .logo {
-      font-family: 'Bebas Neue', sans-serif;
-      font-size: 28px;
-      letter-spacing: 3px;
-      background: linear-gradient(135deg, var(--accent), var(--accent2));
-      -webkit-background-clip: text;
-      -webkit-text-fill-color: transparent;
-      background-clip: text;
-    }
+  /* CARD */
+  .card { background:var(--card); border:1px solid var(--border); border-radius:15px; overflow:hidden; cursor:default; transition:transform .3s cubic-bezier(.23,1,.32,1),box-shadow .3s,border-color .3s; animation:fadeUp .5s ease-out forwards; }
+  .card:hover { transform:translateY(-4px); box-shadow:0 14px 36px rgba(0,0,0,.4),0 0 0 1px rgba(212,168,75,.18); border-color:rgba(212,168,75,.22); }
+  @keyframes fadeUp { from{opacity:0;transform:translateY(16px)} to{opacity:1;transform:translateY(0)} }
+  .card-brand { padding:11px 15px 7px; display:flex; justify-content:space-between; align-items:center; }
+  .brand-name { font-family:'Bebas Neue',sans-serif; font-size:16px; letter-spacing:2px; color:var(--accent); }
+  .brand-price { font-size:11px; color:var(--muted); font-style:italic; }
+  .card-divider { height:1px; background:var(--border); margin:0 15px; }
+  .card-flavor { padding:11px 15px 13px; }
+  .flavor-name { font-size:17px; font-weight:600; color:var(--text); line-height:1.2; margin-bottom:5px; }
+  .flavor-desc { font-size:12px; color:#9a9090; font-style:italic; margin-bottom:8px; line-height:1.45; }
+  .flavor-tags { display:flex; gap:4px; flex-wrap:wrap; }
+  .tag { font-size:9px; letter-spacing:1.2px; text-transform:uppercase; padding:2px 6px; border-radius:4px; font-weight:700; }
+  .tag-ice   { background:rgba(96,165,250,.12); color:#93c5fd; border:1px solid rgba(96,165,250,.2); }
+  .tag-fruit { background:rgba(251,146,60,.12);  color:#fdba74; border:1px solid rgba(251,146,60,.2); }
+  .tag-mint  { background:rgba(52,211,153,.12);  color:#6ee7b7; border:1px solid rgba(52,211,153,.2); }
+  .tag-sweet { background:rgba(232,121,249,.12); color:#f0abfc; border:1px solid rgba(232,121,249,.2); }
+  .tag-citrus{ background:rgba(250,204,21,.12);  color:#fde047; border:1px solid rgba(250,204,21,.2); }
+  .tag-mix   { background:rgba(212,168,75,.12);  color:var(--accent); border:1px solid rgba(212,168,75,.2); }
+  .tag-floral{ background:rgba(244,114,182,.12); color:#f9a8d4; border:1px solid rgba(244,114,182,.2); }
+  .tag-fsub  { background:rgba(251,146,60,.07);  color:#fb923c; border:1px solid rgba(251,146,60,.18); font-size:8px; }
+  .empty { grid-column:1/-1; text-align:center; padding:70px 0; color:var(--muted); }
+  .empty h3 { font-family:'Bebas Neue',sans-serif; font-size:34px; color:rgba(255,255,255,.07); margin-bottom:8px; }
 
-    .search-wrap {
-      flex: 1;
-      max-width: 360px;
-      position: relative;
-    }
+  /* OVERLAY / MODAL */
+  .overlay { display:none; position:fixed; inset:0; z-index:200; background:rgba(0,0,0,.72); backdrop-filter:blur(10px); align-items:center; justify-content:center; }
+  .overlay.open { display:flex; }
+  .modal { background:#0f0f18; border:1px solid rgba(212,168,75,.22); border-radius:20px; width:min(460px,94vw); padding:30px; position:relative; }
+  .modal h2 { font-family:'Bebas Neue',sans-serif; font-size:24px; letter-spacing:3px; color:var(--accent); margin-bottom:6px; }
+  .modal p { font-size:13px; color:var(--muted); margin-bottom:18px; }
+  .modal input { width:100%; background:var(--surface); border:1px solid var(--border); border-radius:10px; padding:11px 15px; color:var(--text); font-family:'DM Sans',sans-serif; font-size:14px; }
+  .modal input:focus { border-color:rgba(212,168,75,.5); outline:none; }
+  .modal-close { position:absolute; top:14px; right:16px; background:none; border:none; color:var(--muted); font-size:22px; cursor:pointer; line-height:1; }
+  .modal-close:hover { color:var(--text); }
+  .btn-primary { width:100%; background:linear-gradient(135deg,var(--accent),var(--accent2)); border:none; border-radius:10px; padding:12px; color:#000; font-family:'Bebas Neue',sans-serif; font-size:15px; letter-spacing:2px; cursor:pointer; transition:opacity .2s; margin-top:10px; }
+  .btn-primary:hover { opacity:.87; }
+  .login-error { color:#f87171; font-size:12px; margin:-4px 0 10px; display:none; }
 
-    .search-wrap input {
-      width: 100%;
-      background: var(--surface);
-      border: 1px solid var(--border);
-      border-radius: 10px;
-      padding: 10px 16px 10px 38px;
-      color: var(--text);
-      font-family: 'DM Sans', sans-serif;
-    }
+  .card-img { width:100%; height:160px; object-fit:cover; object-position:center; display:block; background:#111; }
+  .card-img-wrap { position:relative; overflow:hidden; }
+  .card-img-placeholder { width:100%; height:130px; background:linear-gradient(135deg,#1a1a24,#111); display:flex; align-items:center; justify-content:center; font-size:36px; }
 
-    .search-wrap input:focus {
-      border-color: rgba(212, 168, 75, 0.4);
-      outline: none;
-    }
-
-    .search-wrap input::placeholder {
-      color: var(--muted);
-    }
-
-    .search-icon {
-      position: absolute;
-      left: 11px;
-      top: 50%;
-      transform: translateY(-50%);
-      color: var(--muted);
-      font-size: 15px;
-      pointer-events: none;
-    }
-
-    .count-badge {
-      font-size: 13px;
-      color: var(--muted);
-      white-space: nowrap;
-    }
-
-    .count-badge span {
-      color: var(--accent);
-      font-weight: 600;
-    }
-
-    .admin-btn {
-      margin-left: auto;
-      background: transparent;
-      border: 1px solid rgba(255, 255, 255, 0.12);
-      border-radius: 8px;
-      padding: 7px 14px;
-      color: var(--muted);
-      font-size: 12px;
-      font-family: 'DM Sans', sans-serif;
-      cursor: pointer;
-      transition: all 0.2s;
-    }
-
-    .admin-btn:hover {
-      border-color: var(--accent);
-      color: var(--accent);
-    }
-
-    /* FILTERS */
-    .filters {
-      position: relative;
-      z-index: 1;
-      max-width: 1200px;
-      margin: 18px auto 0;
-      padding: 0 24px;
-      display: flex;
-      gap: 8px;
-      flex-wrap: wrap;
-      align-items: center;
-    }
-
-    .filter-label {
-      font-size: 10px;
-      letter-spacing: 2px;
-      text-transform: uppercase;
-      color: var(--muted);
-      font-weight: 700;
-      margin-right: 4px;
-      flex-shrink: 0;
-    }
-
-    .brand-btn {
-      background: var(--surface);
-      border: 1px solid var(--border);
-      border-radius: 8px;
-      padding: 7px 13px;
-      color: var(--muted);
-      font-family: 'DM Sans', sans-serif;
-      font-size: 12px;
-      font-weight: 600;
-      cursor: pointer;
-      transition: all 0.2s;
-    }
-
-    .brand-btn:hover {
-      border-color: rgba(212, 168, 75, 0.3);
-      color: var(--text);
-    }
-
-    .brand-btn.active {
-      background: linear-gradient(135deg, rgba(212, 168, 75, 0.15), rgba(224, 107, 74, 0.1));
-      border-color: var(--accent);
-      color: var(--accent);
-    }
-
-    /* STATS */
-    .stats-bar {
-      position: relative;
-      z-index: 1;
-      max-width: 1200px;
-      margin: 14px auto 0;
-      padding: 0 24px;
-      display: flex;
-      gap: 24px;
-    }
-
-    .stat {
-      display: flex;
-      flex-direction: column;
-      gap: 2px;
-    }
-
-    .stat-num {
-      font-family: 'Bebas Neue', sans-serif;
-      font-size: 26px;
-      color: var(--accent);
-      line-height: 1;
-    }
-
-    .stat-label {
-      font-size: 10px;
-      color: var(--muted);
-      text-transform: uppercase;
-      letter-spacing: 1px;
-    }
-
-    /* BRAND SECTIONS */
-    .brands-container {
-      position: relative;
-      z-index: 1;
-      max-width: 1200px;
-      margin: 40px auto 60px;
-      padding: 0 24px;
-    }
-
-    .brand-section {
-      margin-bottom: 50px;
-    }
-
-    .brand-header {
-      display: flex;
-      align-items: center;
-      gap: 12px;
-      margin-bottom: 20px;
-      padding-bottom: 12px;
-      border-bottom: 2px solid var(--border);
-    }
-
-    .brand-header h2 {
-      font-family: 'Bebas Neue', sans-serif;
-      font-size: 24px;
-      letter-spacing: 3px;
-      color: var(--accent);
-    }
-
-    .brand-header .brand-price {
-      margin-left: auto;
-      font-size: 12px;
-      color: var(--muted);
-      font-style: italic;
-    }
-
-    /* GRID */
-    .grid {
-      display: grid;
-      grid-template-columns: repeat(auto-fill, minmax(255px, 1fr));
-      gap: 13px;
-    }
-
-    /* CARD */
-    .card {
-      background: var(--card);
-      border: 1px solid var(--border);
-      border-radius: 15px;
-      overflow: hidden;
-      cursor: default;
-      transition: transform 0.3s cubic-bezier(0.23, 1, 0.32, 1), box-shadow 0.3s, border-color 0.3s;
-      animation: fadeUp 0.5s ease-out forwards;
-    }
-
-    .card:hover {
-      transform: translateY(-4px);
-      box-shadow: 0 14px 36px rgba(0, 0, 0, 0.4), 0 0 0 1px rgba(212, 168, 75, 0.18);
-      border-color: rgba(212, 168, 75, 0.22);
-    }
-
-    @keyframes fadeUp {
-      from {
-        opacity: 0;
-        transform: translateY(16px);
-      }
-      to {
-        opacity: 1;
-        transform: translateY(0);
-      }
-    }
-
-    .card-img-wrap {
-      position: relative;
-      overflow: hidden;
-      width: 100%;
-      height: 160px;
-      background: #111;
-    }
-
-    .card-img {
-      width: 100%;
-      height: 100%;
-      object-fit: cover;
-      object-position: center;
-      display: block;
-    }
-
-    .card-img-placeholder {
-      width: 100%;
-      height: 100%;
-      background: linear-gradient(135deg, #1a1a24, #111);
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      font-size: 36px;
-    }
-
-    .card-content {
-      padding: 11px 15px 13px;
-    }
-
-    .flavor-name {
-      font-size: 17px;
-      font-weight: 600;
-      color: var(--text);
-      line-height: 1.2;
-      margin-bottom: 5px;
-    }
-
-    .flavor-desc {
-      font-size: 12px;
-      color: #9a9090;
-      font-style: italic;
-      margin-bottom: 8px;
-      line-height: 1.45;
-    }
-
-    .flavor-tags {
-      display: flex;
-      gap: 4px;
-      flex-wrap: wrap;
-    }
-
-    .tag {
-      font-size: 9px;
-      letter-spacing: 1.2px;
-      text-transform: uppercase;
-      padding: 2px 6px;
-      border-radius: 4px;
-      font-weight: 700;
-    }
-
-    .tag-ice {
-      background: rgba(96, 165, 250, 0.12);
-      color: #93c5fd;
-      border: 1px solid rgba(96, 165, 250, 0.2);
-    }
-
-    .tag-fruit {
-      background: rgba(251, 146, 60, 0.12);
-      color: #fdba74;
-      border: 1px solid rgba(251, 146, 60, 0.2);
-    }
-
-    .tag-mint {
-      background: rgba(52, 211, 153, 0.12);
-      color: #6ee7b7;
-      border: 1px solid rgba(52, 211, 153, 0.2);
-    }
-
-    .tag-mix {
-      background: rgba(212, 168, 75, 0.12);
-      color: var(--accent);
-      border: 1px solid rgba(212, 168, 75, 0.2);
-    }
-
-    .tag-citrus {
-      background: rgba(250, 204, 21, 0.12);
-      color: #fde047;
-      border: 1px solid rgba(250, 204, 21, 0.2);
-    }
-
-    .empty {
-      grid-column: 1 / -1;
-      text-align: center;
-      padding: 70px 0;
-      color: var(--muted);
-    }
-
-    .empty h3 {
-      font-family: 'Bebas Neue', sans-serif;
-      font-size: 34px;
-      color: rgba(255, 255, 255, 0.07);
-      margin-bottom: 8px;
-    }
-
-    @media (max-width: 600px) {
-      .header-inner {
-        gap: 8px;
-      }
-      .logo {
-        font-size: 22px;
-      }
-      .count-badge {
-        display: none;
-      }
-      .grid {
-        grid-template-columns: 1fr 1fr;
-        gap: 9px;
-      }
-      .filters {
-        padding: 0 10px;
-      }
-      .stats-bar {
-        padding: 0 10px;
-      }
-      .flavor-name {
-        font-size: 14px;
-      }
-    }
-  </style>
+  @media(max-width:600px){
+    .header-inner{gap:8px} .logo{font-size:22px} .count-badge{display:none}
+    .grid{grid-template-columns:1fr 1fr;gap:9px;padding:0 10px}
+    .filters{padding:0 10px} .stats-bar{padding:0 10px}
+    .flavor-name{font-size:14px}
+  }
+</style>
 </head>
 <body>
 
@@ -415,270 +110,105 @@
       <input type="text" id="search" placeholder="Rechercher un arôme…" autocomplete="off">
     </div>
     <div class="count-badge"><span id="resultCount">0</span> arômes</div>
-    <button class="admin-btn" onclick="alert('Admin panel coming soon')">⚙ Admin</button>
+    <button class="admin-btn" onclick="openLogin()">⚙ Admin</button>
   </div>
 </header>
 
 <div class="filters" id="brandFilters"><span class="filter-label">Marque</span></div>
+<div class="filters" style="margin-top:9px" id="typeFilters"><span class="filter-label">Type</span></div>
+<div class="filters" style="margin-top:7px" id="fruitFilters"><span class="filter-label">🍓 Fruits</span></div>
+
 <div class="stats-bar">
   <div class="stat"><div class="stat-num" id="statBrands">0</div><div class="stat-label">Marques</div></div>
   <div class="stat"><div class="stat-num" id="statFlavors">0</div><div class="stat-label">Arômes</div></div>
+  <div class="stat"><div class="stat-num">3</div><div class="stat-label">Formats</div></div>
 </div>
 
-<div class="brands-container" id="brandsContainer"></div>
+<div class="grid" id="grid"></div>
+
+<!-- LOGIN -->
+<div class="overlay" id="loginOverlay">
+  <div class="modal">
+    <button class="modal-close" onclick="closeLogin()">✕</button>
+    <h2>Accès Admin</h2>
+    <p>Entrez le mot de passe pour accéder au backoffice.</p>
+    <input type="password" id="pwInput" placeholder="Mot de passe…" onkeydown="if(event.key==='Enter')tryLogin()">
+    <div class="login-error" id="loginErr">❌ Mot de passe incorrect</div>
+    <button class="btn-primary" onclick="tryLogin()">ACCÉDER</button>
+  </div>
+</div>
 
 <script>
-  // Données structurées par marque avec URLs d'images
-  const catalogData = {
-    brands: [
-      {
-        id: "jibiar",
-        name: "JIBIAR",
-        price: "25€",
-        flavors: [
-          {
-            id: 1,
-            name: "Absolute Zero",
-            description: "Menthe glaciale intense",
-            tags: ["ice", "mint"],
-            imageUrl: "https://images.unsplash.com/photo-1607623814075-e51df1bdc82f?w=300&h=300&fit=crop"
-          },
-          {
-            id: 2,
-            name: "Ice Strawberry Banana",
-            description: "Fraise et banane givrée",
-            tags: ["ice", "fruit"],
-            imageUrl: "https://images.unsplash.com/photo-1559827260-dc66d52bef19?w=300&h=300&fit=crop"
-          },
-          {
-            id: 3,
-            name: "Escobar",
-            description: "Mélange fruité riche",
-            tags: ["fruit", "mix"],
-            imageUrl: "https://images.unsplash.com/photo-1585518419759-ab6e2e6e5dcc?w=300&h=300&fit=crop"
-          }
-        ]
-      },
-      {
-        id: "social-smoke",
-        name: "Social Smoke",
-        price: "20€",
-        flavors: [
-          {
-            id: 1,
-            name: "Pastèque Citron Amande",
-            description: "Agrume avec notes d'amande",
-            tags: ["citrus", "fruit"],
-            imageUrl: "https://images.unsplash.com/photo-1590080876234-30cd0bcbf9f5?w=300&h=300&fit=crop"
-          },
-          {
-            id: 2,
-            name: "Pastèque Glacée",
-            description: "Pastèque fraîche et givrée",
-            tags: ["ice", "fruit"],
-            imageUrl: "https://images.unsplash.com/photo-1559827260-dc66d52bef19?w=300&h=300&fit=crop"
-          }
-        ]
-      },
-      {
-        id: "aqua-mentha",
-        name: "Aqua Mentha",
-        price: "22€",
-        flavors: [
-          {
-            id: 1,
-            name: "Red & Blue",
-            description: "Fruits rouges et bleus",
-            tags: ["fruit", "mix"],
-            imageUrl: "https://images.unsplash.com/photo-1600360773551-77a99c5e2c3d?w=300&h=300&fit=crop"
-          },
-          {
-            id: 2,
-            name: "Black & White",
-            description: "Menthe et fruits noirs",
-            tags: ["mint", "fruit"],
-            imageUrl: "https://images.unsplash.com/photo-1607623814075-e51df1bdc82f?w=300&h=300&fit=crop"
-          }
-        ]
-      }
-    ]
-  };
+const catalogData = [
+  { brand: "JIBIAR", price: "25€", flavor: "Absolute Zero", desc: "Menthe glaciale intense", tags: ["ice", "mint"] },
+  { brand: "JIBIAR", price: "25€", flavor: "Ice Strawberry Banana", desc: "Fraise et banane givrée", tags: ["ice", "fruit"] },
+  { brand: "JIBIAR", price: "25€", flavor: "Escobar", desc: "Mélange fruité riche", tags: ["fruit", "mix"] },
+  { brand: "Social Smoke", price: "20€", flavor: "Pastèque Citron Amande", desc: "Agrume avec notes d'amande", tags: ["citrus", "fruit"] },
+  { brand: "Social Smoke", price: "20€", flavor: "Pastèque Glacée", desc: "Pastèque fraîche et givrée", tags: ["ice", "fruit"] },
+  { brand: "Aqua Mentha", price: "22€", flavor: "Red & Blue", desc: "Fruits rouges et bleus", tags: ["fruit", "mix"] },
+  { brand: "Aqua Mentha", price: "22€", flavor: "Black & White", desc: "Menthe et fruits noirs", tags: ["mint", "fruit"] },
+];
 
-  let filteredData = catalogData.brands;
+let filteredData = catalogData;
 
-  // Initialiser la page
-  function init() {
-    renderBrandFilters();
-    renderBrands();
-    updateStats();
+function renderGrid() {
+  const grid = document.getElementById('grid');
+  grid.innerHTML = '';
+  
+  if (filteredData.length === 0) {
+    grid.innerHTML = '<div class="empty"><h3>Aucun arôme trouvé</h3></div>';
+    return;
   }
 
-  // Afficher les boutons de filtre par marque
-  function renderBrandFilters() {
-    const container = document.getElementById('brandFilters');
-    catalogData.brands.forEach(brand => {
-      const btn = document.createElement('button');
-      btn.className = 'brand-btn active';
-      btn.textContent = brand.name;
-      btn.onclick = () => toggleBrandFilter(btn, brand.id);
-      container.appendChild(btn);
-    });
-  }
-
-  // Basculer le filtre de marque
-  function toggleBrandFilter(btn, brandId) {
-    btn.classList.toggle('active');
-    applyFilters();
-  }
-
-  // Appliquer les filtres
-  function applyFilters() {
-    const activeBrands = Array.from(document.querySelectorAll('.brand-btn.active')).map((btn, idx) => {
-      return catalogData.brands[idx].id;
-    });
-
-    filteredData = catalogData.brands.filter(brand => activeBrands.includes(brand.id));
-    renderBrands();
-    updateStats();
-  }
-
-  // Afficher les marques et leurs arômes
-  function renderBrands() {
-    const container = document.getElementById('brandsContainer');
-    container.innerHTML = '';
-
-    if (filteredData.length === 0) {
-      container.innerHTML = '<div class="empty"><h3>Aucune marque sélectionnée</h3></div>';
-      return;
-    }
-
-    filteredData.forEach(brand => {
-      const section = document.createElement('div');
-      section.className = 'brand-section';
-
-      // En-tête de marque
-      const header = document.createElement('div');
-      header.className = 'brand-header';
-      header.innerHTML = `
-        <h2>${brand.name}</h2>
-        <span class="brand-price">${brand.price}</span>
-      `;
-      section.appendChild(header);
-
-      // Grille d'arômes
-      const grid = document.createElement('div');
-      grid.className = 'grid';
-
-      brand.flavors.forEach(flavor => {
-        const card = createFlavorCard(flavor, brand.name);
-        grid.appendChild(card);
-      });
-
-      section.appendChild(grid);
-      container.appendChild(section);
-    });
-  }
-
-  // Créer une carte d'arôme
-  function createFlavorCard(flavor, brandName) {
+  filteredData.forEach(item => {
     const card = document.createElement('div');
     card.className = 'card';
-
-    const imageWrapper = document.createElement('div');
-    imageWrapper.className = 'card-img-wrap';
-
-    if (flavor.imageUrl) {
-      const img = document.createElement('img');
-      img.className = 'card-img';
-      img.src = flavor.imageUrl;
-      img.alt = flavor.name;
-      img.onerror = () => {
-        img.style.display = 'none';
-        imageWrapper.innerHTML = '<div class="card-img-placeholder">🍌</div>';
-      };
-      imageWrapper.appendChild(img);
-    } else {
-      imageWrapper.innerHTML = '<div class="card-img-placeholder">🍌</div>';
-    }
-
-    const content = document.createElement('div');
-    content.className = 'card-content';
-
-    const tags = flavor.tags.map(tag => `<span class="tag tag-${tag}">${tag}</span>`).join('');
-
-    content.innerHTML = `
-      <div class="flavor-name">${flavor.name}</div>
-      <div class="flavor-desc">${flavor.description}</div>
-      <div class="flavor-tags">${tags}</div>
+    card.innerHTML = `
+      <div class="card-brand">
+        <span class="brand-name">${item.brand}</span>
+        <span class="brand-price">${item.price}</span>
+      </div>
+      <div class="card-divider"></div>
+      <div class="card-flavor">
+        <div class="flavor-name">${item.flavor}</div>
+        <div class="flavor-desc">${item.desc}</div>
+        <div class="flavor-tags">
+          ${item.tags.map(t => `<span class="tag tag-${t}">${t}</span>`).join('')}
+        </div>
+      </div>
     `;
-
-    card.appendChild(imageWrapper);
-    card.appendChild(content);
-    return card;
-  }
-
-  // Mettre à jour les statistiques
-  function updateStats() {
-    const totalFlavors = filteredData.reduce((sum, brand) => sum + brand.flavors.length, 0);
-    document.getElementById('statBrands').textContent = filteredData.length;
-    document.getElementById('statFlavors').textContent = totalFlavors;
-    document.getElementById('resultCount').textContent = totalFlavors;
-  }
-
-  // Recherche
-  document.getElementById('search').addEventListener('input', (e) => {
-    const query = e.target.value.toLowerCase();
-    const container = document.getElementById('brandsContainer');
-
-    if (!query) {
-      renderBrands();
-      return;
-    }
-
-    container.innerHTML = '';
-    let found = false;
-
-    filteredData.forEach(brand => {
-      const matchedFlavors = brand.flavors.filter(f =>
-        f.name.toLowerCase().includes(query) ||
-        f.description.toLowerCase().includes(query)
-      );
-
-      if (matchedFlavors.length > 0) {
-        found = true;
-        const section = document.createElement('div');
-        section.className = 'brand-section';
-
-        const header = document.createElement('div');
-        header.className = 'brand-header';
-        header.innerHTML = `
-          <h2>${brand.name}</h2>
-          <span class="brand-price">${brand.price}</span>
-        `;
-        section.appendChild(header);
-
-        const grid = document.createElement('div');
-        grid.className = 'grid';
-
-        matchedFlavors.forEach(flavor => {
-          const card = createFlavorCard(flavor, brand.name);
-          grid.appendChild(card);
-        });
-
-        section.appendChild(grid);
-        container.appendChild(section);
-      }
-    });
-
-    if (!found) {
-      container.innerHTML = '<div class="empty"><h3>Aucun arôme trouvé</h3></div>';
-    }
-
-    updateStats();
+    grid.appendChild(card);
   });
 
-  // Initialiser au chargement
-  window.addEventListener('DOMContentLoaded', init);
+  updateStats();
+}
+
+function updateStats() {
+  const brands = new Set(filteredData.map(d => d.brand)).size;
+  document.getElementById('statBrands').textContent = brands;
+  document.getElementById('statFlavors').textContent = filteredData.length;
+  document.getElementById('resultCount').textContent = filteredData.length;
+}
+
+document.getElementById('search').addEventListener('input', (e) => {
+  const query = e.target.value.toLowerCase();
+  filteredData = catalogData.filter(item => 
+    item.flavor.toLowerCase().includes(query) || 
+    item.desc.toLowerCase().includes(query)
+  );
+  renderGrid();
+});
+
+renderGrid();
+
+function openLogin() {
+  document.getElementById('loginOverlay').classList.add('open');
+}
+
+function closeLogin() {
+  document.getElementById('loginOverlay').classList.remove('open');
+  document.getElementById('loginErr').style.display = 'none';
+}
 </script>
 
 </body>
